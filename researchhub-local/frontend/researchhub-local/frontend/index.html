@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
+  <title>ResearchHub Local</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Kantumruy+Pro:wght@300;400;500;600;700;800;900&family=Battambang:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Highlight.js for Code Formatting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              950: '#0b0e14',
+            }
+          },
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+            'khmer': ['Battambang', 'Kantumruy Pro', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* Mobile safe area support */
+    @supports (padding: env(safe-area-inset-bottom)) {
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .safe-area-inset-bottom {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    }
+    
+    /* Improved touch targets for mobile */
+    @media (max-width: 768px) {
+      button, a {
+        min-height: 44px;
+        min-width: 44px;
+      }
+      
+      /* Prevent text selection on mobile for better UX */
+      button, .cursor-pointer {
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      
+      /* Smooth scrolling */
+      html {
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+    
+    /* Extra small breakpoint for very small phones */
+    @media (min-width: 380px) {
+      .xs\\:inline {
+        display: inline;
+      }
+    }
+    
+    body {
+      font-family: 'Battambang', 'Kantumruy Pro', 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overscroll-behavior: none;
+    }
+    
+    html.lang-kh body,
+    html[lang="kh"] body {
+      font-family: 'Battambang', 'Kantumruy Pro', 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    
+    html.lang-kh,
+    html[lang="kh"] {
+      font-family: 'Battambang', 'Kantumruy Pro', 'Inter', sans-serif;
+    }
+    
+    .font-khmer,
+    html.lang-kh .prose,
+    html[lang="kh"] .prose {
+      font-family: 'Battambang', 'Kantumruy Pro', 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    
+    html.lang-kh h1,
+    html.lang-kh h2,
+    html.lang-kh h3,
+    html.lang-kh h4,
+    html.lang-kh h5,
+    html.lang-kh h6,
+    html[lang="kh"] h1,
+    html[lang="kh"] h2,
+    html[lang="kh"] h3,
+    html[lang="kh"] h4,
+    html[lang="kh"] h5,
+    html[lang="kh"] h6 {
+      font-family: 'Battambang', 'Kantumruy Pro', 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.98) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-immersive {
+      animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Immersive Reader View Markdown Styling - Matches User Screenshot */
+    .prose-content {
+      line-height: 1.9;
+      font-size: 1.05rem;
+      color: #334155;
+      transition: color 0.3s ease;
+    }
+    .dark .prose-content {
+      color: #e2e8f0;
+    }
+    
+    .prose-content h1, .prose-content h2, .prose-content h3 {
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 3rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .dark .prose-content h1, .dark .prose-content h2, .dark .prose-content h3 {
+      color: #f8fafc;
+    }
+
+    /* Add Icon to H2 automatically */
+    .prose-content h2::before {
+      content: '📦';
+      font-size: 1.25rem;
+      filter: grayscale(1) brightness(1.5);
+    }
+    .dark .prose-content h2::before {
+      filter: none;
+    }
+
+    .prose-content h1 { font-size: 2.2rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 1rem; }
+    .dark .prose-content h1 { border-color: #1e293b; }
+    .prose-content h2 { font-size: 1.6rem; }
+    .prose-content h3 { font-size: 1.25rem; }
+    
+    .prose-content p {
+      margin-bottom: 0.9rem;
+    }
+
+    /* Inline code badges for prose */
+    .prose-content code:not(.hljs) {
+      background: #0f172a;
+      color: #e0e7ff;
+      padding: 0.18rem 0.5rem;
+      border-radius: 0.45rem;
+      font-size: 0.9em;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+      white-space: nowrap;
+    }
+    .dark .prose-content code:not(.hljs) {
+      background: #111827;
+      color: #c7d2fe;
+      border-color: rgba(129, 140, 248, 0.45);
+    }
+
+    .prose-content a {
+      color: #4338ca;
+      font-weight: 700;
+    }
+    .dark .prose-content a {
+      color: #a5b4fc;
+    }
+
+    /* Enhanced Code Block Container - Dark Theme Optimized */
+    .code-container {
+      position: relative;
+      margin: 2.5rem 0;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    }
+    
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      background: rgba(22, 27, 34, 0.8);
+      backdrop-blur: 5px;
+      border-bottom: 1px solid #30363d;
+      color: #8b949e;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .copy-btn {
+      cursor: pointer;
+      padding: 0.35rem 0.6rem;
+      border-radius: 0.5rem;
+      background: transparent;
+      border: 1px solid #30363d;
+      color: #8b949e;
+      transition: all 0.2s;
+      font-size: 1rem;
+    }
+    .copy-btn:hover {
+      background: #21262d;
+      color: #c9d1d9;
+      border-color: #8b949e;
+    }
+
+    .prose-content pre {
+      margin: 0 !important;
+      padding: 1.5rem !important;
+      background: transparent !important;
+      font-family: 'JetBrains Mono', 'Fira Code', 'ui-monospace', monospace;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+    
+    .prose-content code.hljs {
+      padding: 0;
+      background: transparent;
+    }
+
+    /* Key Insight Callout - Modernized */
+    .insight-callout {
+      margin: 2rem 0;
+      padding: 1.25rem 1.5rem;
+      background: rgba(99, 102, 241, 0.04);
+      border: 1px solid rgba(99, 102, 241, 0.12);
+      border-left: 5px solid #6366f1;
+      border-radius: 1rem;
+      position: relative;
+    }
+    .dark .insight-callout {
+      background: rgba(99, 102, 241, 0.05);
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+    
+    .insight-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      color: #6366f1;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.75rem;
+    }
+
+    .insight-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.5;
+      font-style: italic;
+      word-break: break-word;
+    }
+    .dark .insight-text {
+      color: #f1f5f9;
+    }
+
+    .font-khmer .prose-content {
+      line-height: 2.2;
+    }
+    .font-khmer .insight-text {
+      line-height: 2;
+    }
+
+    /* List Styling */
+    .prose-content ol,
+    .prose-content ul {
+      margin: 1.5rem 0;
+      padding-left: 2rem;
+    }
+
+    .prose-content ol {
+      list-style-type: decimal;
+    }
+
+    .prose-content ul {
+      list-style-type: disc;
+    }
+
+    .prose-content li {
+      margin-bottom: 0.75rem;
+      line-height: 1.8;
+    }
+
+    .prose-content ol li::marker {
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .prose-content ul li::marker {
+      color: #64748b;
+    }
+
+    .dark .prose-content ol li::marker {
+      color: #cbd5e1;
+    }
+
+    .dark .prose-content ul li::marker {
+      color: #94a3b8;
+    }
+
+    /* Markdown Editor Custom Styling */
+    .markdown-editor-wrapper {
+      background: transparent;
+    }
+
+    .research-md-editor .w-md-editor {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .research-md-editor .w-md-editor-toolbar {
+      background: white;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 0.5rem;
+    }
+
+    [data-color-mode="dark"] .research-md-editor .w-md-editor-toolbar {
+      background: #020617;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .research-md-editor .w-md-editor-content {
+      background: #f8fafc;
+    }
+
+    [data-color-mode="dark"] .research-md-editor .w-md-editor-content {
+      background: #020617;
+    }
+
+    .research-md-editor .w-md-editor-text {
+      color: #334155;
+    }
+
+    [data-color-mode="dark"] .research-md-editor .w-md-editor-text {
+      color: #e2e8f0;
+    }
+
+    .research-md-editor .w-md-editor-toolbar button {
+      color: #64748b;
+    }
+
+    [data-color-mode="dark"] .research-md-editor .w-md-editor-toolbar button {
+      color: #94a3b8;
+    }
+
+    .research-md-editor .w-md-editor-toolbar button:hover {
+      color: #6366f1;
+      background: #f1f5f9;
+    }
+
+    [data-color-mode="dark"] .research-md-editor .w-md-editor-toolbar button:hover {
+      color: #818cf8;
+      background: #1e293b;
+    }
+
+    .research-md-editor .w-md-editor-toolbar-divider {
+      background: #e2e8f0;
+    }
+
+    [data-color-mode="dark"] .research-md-editor .w-md-editor-toolbar-divider {
+      background: #334155;
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.2.3",
+    "react-dom": "https://esm.sh/react-dom@19.2.3",
+    "react-dom/client": "https://esm.sh/react-dom@19.2.3/client",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "marked": "https://esm.sh/marked@12.0.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="index.tsx"></script>
+  <script>
+    window.copyToClipboard = (btn, text) => {
+      try {
+        const decoded = decodeURIComponent(escape(atob(text)));
+        navigator.clipboard.writeText(decoded).then(() => {
+          const icon = btn.querySelector('i');
+          const originalClass = icon.className;
+          icon.className = 'fa-solid fa-check text-emerald-400';
+          setTimeout(() => {
+            icon.className = originalClass;
+          }, 2000);
+        });
+      } catch (e) {
+        console.error("Copy failed", e);
+      }
+    };
+  </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

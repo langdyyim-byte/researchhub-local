@@ -1,0 +1,5 @@
+{
+  "name": "ResearchHub Local",
+  "description": "A high-performance research management tool that uses local text processing to organize and summarize your findings without requiring an API key.",
+  "requestFramePermissions": []
+}
